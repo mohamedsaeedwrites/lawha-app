@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لوحة محمد</title>
+<meta name="theme-color" content="#0d1117">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<style>
+  :root{--ink:#0d1117;--green:#0f6b58;--soft:#f6f6f4;--line:#e8e8e6;--muted:#5f6b76;--radius:18px;
+  --font:system-ui,-apple-system,'Segoe UI','Noto Sans Arabic',Tahoma,Arial,sans-serif}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{background:#fff;color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6}
+  .wrap{max-width:920px;margin:0 auto;padding:20px 16px 60px}
+  h1{font-size:22px;margin:0}
+  .eyebrow{font-size:11px;color:var(--muted);margin:0;letter-spacing:.02em}
+  .head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:12px}
+  .hero{background:var(--ink);color:#fff;border-radius:22px;padding:20px;margin-bottom:18px}
+  .hero .big{font-size:52px;font-weight:800;line-height:1}
+  .hero .lbl{font-size:13px;opacity:.85;margin:6px 0 0}
+  .hero .sub{font-size:12px;opacity:.7;margin:8px 0 0}
+  .sec-title{font-size:15px;font-weight:700;margin:22px 0 10px;color:var(--green)}
+  .todo{list-style:none;padding:0;margin:0}
+  .todo li{display:flex;align-items:flex-start;gap:10px;border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin-bottom:8px}
+  .todo .tx{flex:1;font-size:14px}
+  .tag{font-size:11px;background:#eaf3ef;color:var(--green);border-radius:8px;padding:3px 8px;white-space:nowrap}
+  .stats{display:flex;gap:22px;margin:10px 0 4px}
+  .stats b{font-size:26px;display:block;line-height:1.1}
+  .stats span{font-size:11px;color:var(--muted)}
+  .st{font-size:11px;border-radius:8px;padding:3px 9px}
+  .st.on{background:#eaf3ef;color:var(--green)}
+  .st.off{background:var(--soft);color:var(--muted)}
+  .row-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .nt{font-size:12px;color:var(--muted);margin:6px 0 0}
+  .an{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+  .an h3{font-size:14px;margin:6px 0 4px}
+  .an p{font-size:13px;margin:0;color:var(--muted)}
+  .badge{font-size:10.5px;background:var(--soft);border-radius:8px;padding:2px 8px;color:var(--muted)}
+  form.login{max-width:380px;margin:12vh auto 0;padding:0 16px}
+  input,button{font-family:inherit;font-size:15px}
+  input{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:var(--soft)}
+  button.primary{width:100%;padding:13px;border:0;border-radius:12px;background:var(--ink);color:#fff;font-weight:700;cursor:pointer}
+  button.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:12.5px;cursor:pointer}
+  .err{color:#b3261e;font-size:13px;min-height:20px;margin:6px 0}
+  .muted{color:var(--muted);font-size:12px}
+  .hide{display:none!important}
+</style>
+</head>
+<body>
+
+<div id="login-view" class="hide">
+  <form class="login" id="login-form">
+    <p class="eyebrow">لوحة الحسابات</p>
+    <h1 style="margin-bottom:18px">لوحة محمد</h1>
+    <input id="email" type="email" placeholder="الإيميل" autocomplete="username" required>
+    <input id="pass" type="password" placeholder="الباسورد" autocomplete="current-password" required>
+    <p class="err" id="login-err"></p>
+    <button class="primary" type="submit" id="login-btn">دخول</button>
+    <p class="muted" style="margin-top:14px">البيانات محفوظة على السيرفر، ومش بتظهر لأي حد من غير تسجيل دخول.</p>
+  </form>
+</div>
+
+<div id="app-view" class="wrap hide">
+  <header class="head">
+    <div>
+      <p class="eyebrow">لوحة الحسابات</p>
+      <h1>لوحة محمد</h1>
+    </div>
+    <div style="text-align:left">
+      <div class="muted" id="stamp">—</div>
+      <button class="ghost" id="logout" type="button">خروج</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="big" id="hero-num">—</div>
+    <p class="lbl">حاجات مستنية منك</p>
+    <p class="sub" id="hero-sub">—</p>
+  </section>
+
+  <h2 class="sec-title">المستني منك</h2>
+  <ul class="todo" id="waiting-list"></ul>
+
+  <h2 class="sec-title">الحسابات</h2>
+  <div id="cards"></div>
+
+  <h2 class="sec-title" id="report-title">تقرير اليوم</h2>
+  <div id="report-list"></div>
+
+  <h2 class="sec-title">قراءة سريعة</h2>
+  <div id="analysis-list"></div>
+
+  <h2 class="sec-title">الحساب</h2>
+  <div class="card">
+    <p class="muted" id="who"></p>
+    <input id="cur-pass" type="password" placeholder="الباسورد الحالي" autocomplete="current-password">
+    <input id="new-pass" type="password" placeholder="الباسورد الجديد (8 حروف على الأقل)" autocomplete="new-password">
+    <button class="primary" id="change-pass" type="button">غيّر الباسورد</button>
+    <p class="err" id="pass-msg"></p>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged,
+         EmailAuthProvider, reauthenticateWithCredential, updatePassword }
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// الإعدادات بتتجاب من Firebase Hosting نفسه (reserved URL) — مفيش أي مفتاح ولا بيانات في الملف
+let firebaseConfig;
+try {
+  const r = await fetch('/__/firebase/init.json', { cache: 'no-store' });
+  firebaseConfig = await r.json();
+} catch (e) {
+  document.body.innerHTML = '<p style="font-family:sans-serif;padding:24px">مش قادر أوصل للسيرفر. جرّب تحدّث الصفحة.</p>';
+  throw e;
+}
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const $ = (id) => document.getElementById(id);
+const esc = (v) => String(v == null ? '' : v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+function show(which) {
+  $('login-view').classList.toggle('hide', which !== 'login');
+  $('app-view').classList.toggle('hide', which !== 'app');
+}
+
+function render(d) {
+  const w = d.waiting || [];
+  $('stamp').textContent = d.updated_label || '—';
+  $('hero-num').textContent = w.length;
+  const dec = w.filter(x => x.tag === 'قرار').length;
+  $('hero-sub').textContent = w.length ? `منها ${dec} قرار و${w.length - dec} خطوة.` : 'خلصت كل حاجة.';
+
+  $('waiting-list').innerHTML = w.length ? w.map(i =>
+    `<li><span class="tx">${esc(i.text)}</span>${i.tag ? `<span class="tag">${esc(i.tag)}</span>` : ''}</li>`).join('')
+    : '<li><span class="tx">مفيش حاجة واقفة عليك دلوقتي.</span></li>';
+
+  $('cards').innerHTML = (d.accounts || []).map(a => {
+    const st = (a.stats || []).slice(0, 2).map(s => `<div><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join('');
+    const url = a.url && /^https?:\/\//i.test(a.url) ? a.url : null;
+    return `<div class="card"><div class="row-h"><div><p class="eyebrow">${esc(a.handle || '')}</p><h3 style="margin:2px 0">${esc(a.name)}</h3></div>
+      <span class="st ${a.status === 'شغال' ? 'on' : 'off'}">${esc(a.status || '')}</span></div>
+      ${st ? `<div class="stats">${st}</div>` : `<p class="nt">${esc(a.empty || 'مفيش أرقام')}</p>`}
+      ${a.note ? `<p class="nt">${esc(a.note)}</p>` : ''}
+      ${url ? `<p style="margin:10px 0 0"><a href="${esc(url)}" target="_blank" rel="noopener" style="font-size:13px;color:var(--green)">افتح ←</a></p>` : ''}</div>`;
+  }).join('');
+
+  const rep = d.report || {};
+  if (rep.date_label) $('report-title').textContent = 'تقرير اليوم · ' + rep.date_label;
+  $('report-list').innerHTML = (rep.rows || []).map(r => {
+    const nums = (r.stats || []).map(s => `<div><b>${esc(s.v)}</b><span>${esc(s.l)}</span></div>`).join('');
+    return `<div class="card"><div class="row-h"><h3 style="margin:0;font-size:15px">${esc(r.name)}</h3>
+      <span class="st ${r.on ? 'on' : 'off'}">${esc(r.status || '')}</span></div>
+      ${nums ? `<div class="stats">${nums}</div>` : ''}
+      ${r.note ? `<p class="nt">${esc(r.note)}</p>` : ''}</div>`;
+  }).join('');
+
+  $('analysis-list').innerHTML = (d.analysis || []).map(a => {
+    const lbl = a.tone === 'up' ? 'بيتحرك' : (a.tone === 'action' ? 'محتاج تدخّل' : 'واقف');
+    return `<div class="an"><span class="badge">${lbl}</span><h3>${esc(a.title)}</h3><p>${esc(a.text)}</p>
+      ${a.source ? `<p class="muted" style="margin-top:6px">المصدر: ${esc(a.source)}</p>` : ''}</div>`;
+  }).join('');
+}
+
+async function loadData(user) {
+  const snap = await getDoc(doc(db, 'users', user.uid));
+  if (!snap.exists()) { $('hero-num').textContent = '—'; return; }
+  render(snap.data().dashboard || {});
+  $('who').textContent = 'مسجّل دخول: ' + user.email;
+}
+
+onAuthStateChanged(auth, (user) => {
+  if (user) { show('app'); loadData(user).catch(e => { $('stamp').textContent = 'مشكلة في تحميل البيانات'; }); }
+  else show('login');
+});
+
+$('login-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  $('login-err').textContent = '';
+  $('login-btn').disabled = true;
+  try { await signInWithEmailAndPassword(auth, $('email').value.trim(), $('pass').value); }
+  catch (err) { $('login-err').textContent = 'الإيميل أو الباسورد غلط.'; }
+  $('login-btn').disabled = false;
+});
+
+$('logout').addEventListener('click', () => signOut(auth));
+
+$('change-pass').addEventListener('click', async () => {
+  const u = auth.currentUser;
+  const msg = $('pass-msg');
+  msg.textContent = '';
+  if (!u) return;
+  const cur = $('cur-pass').value, next = $('new-pass').value;
+  if (next.length < 8) { msg.textContent = 'الباسورد الجديد لازم 8 حروف على الأقل.'; return; }
+  try {
+    await reauthenticateWithCredential(u, EmailAuthProvider.credential(u.email, cur));
+    await updatePassword(u, next);
+    $('cur-pass').value = ''; $('new-pass').value = '';
+    msg.style.color = 'var(--green)'; msg.textContent = 'اتغير. استخدم الباسورد الجديد في الدخول الجاي.';
+  } catch (err) {
+    msg.style.color = '#b3261e'; msg.textContent = 'مش عارف أغيّره: ' + (err.code || err.message);
+  }
+});
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
