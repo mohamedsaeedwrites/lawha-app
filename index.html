@@ -110,15 +110,14 @@ import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged,
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-// الإعدادات بتتجاب من Firebase Hosting نفسه (reserved URL) — مفيش أي مفتاح ولا بيانات في الملف
-let firebaseConfig;
-try {
-  const r = await fetch('/__/firebase/init.json', { cache: 'no-store' });
-  firebaseConfig = await r.json();
-} catch (e) {
-  document.body.innerHTML = '<p style="font-family:sans-serif;padding:24px">مش قادر أوصل للسيرفر. جرّب تحدّث الصفحة.</p>';
-  throw e;
-}
+const firebaseConfig = {
+  "apiKey": "AIzaSyA2MUQUdFFPXQanf8IfN3MyIb2y7zinaBQ",
+  "authDomain": "lawha-app-97907.firebaseapp.com",
+  "projectId": "lawha-app-97907",
+  "storageBucket": "lawha-app-97907.firebasestorage.app",
+  "messagingSenderId": "793635464756",
+  "appId": "1:793635464756:web:4b57ae4030110893f74c61"
+};
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
